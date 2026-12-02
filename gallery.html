@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Memory Gallery</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* GALLERY BACKGROUND */
+
+.memory-gallery {
+    background: linear-gradient(
+        135deg,
+        #f8f0e6,
+        #eee1d1,
+        #f5e9dc,
+        #e8d5c2
+    );
+    min-height: 100vh;
+    padding: 50px 20px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* INTRO */
+
+.gallery-intro {
+    max-width: 800px;
+    margin: 0 auto 30px;
+    animation: fadeDown 1s ease;
+}
+
+.gallery-intro h1 {
+    color: #6d4c35;
+    font-size: 38px;
+    letter-spacing: 2px;
+}
+
+.gallery-intro p {
+    color: #8b6b50;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* DIVIDER */
+
+.memory-divider {
+    width: 120px;
+    height: 2px;
+    background: #b79574;
+    margin: 25px auto;
+    border-radius: 10px;
+    animation: dividerGlow 3s infinite alternate;
+}
+
+/* INSTRUCTION */
+
+.gallery-instruction {
+    color: #9b7653;
+    font-size: 14px;
+    font-style: italic;
+    letter-spacing: 1px;
+    margin: 0 0 35px;
+    animation: starFloat 3s ease-in-out infinite;
+}
+
+/* FLOATING STARS */
+
+.floating-star {
+    position: absolute;
+    color: #b28b65;
+    font-size: 25px;
+    animation: starFloat 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.star1 {
+    top: 12%;
+    left: 7%;
+}
+
+.star2 {
+    top: 35%;
+    right: 8%;
+    animation-delay: 1s;
+}
+
+.star3 {
+    bottom: 12%;
+    left: 10%;
+    animation-delay: 2s;
+}
+
+.star4 {
+    bottom: 20%;
+    right: 10%;
+    animation-delay: 1.5s;
+}
+
+/* GRID */
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* CARD */
+
+.memory-card {
+    background: #fffaf4;
+    padding: 15px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(105, 73, 48, 0.12);
+    transition: transform 0.5s ease,
+                box-shadow 0.5s ease,
+                opacity 0.8s ease;
+    opacity: 0;
+    transform: translateY(40px);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.memory-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.memory-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 18px 35px rgba(105, 73, 48, 0.22);
+}
+
+/* IMAGE */
+
+.memory-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.7s ease;
+}
+
+.memory-card:hover img {
+    transform: scale(1.06);
+}
+
+/* CAPTION */
+
+.memory-card h3 {
+    color: #76553d;
+    margin-top: 18px;
+    font-size: 19px;
+}
+
+.memory-card p {
+    color: #92745c;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 0 5px 10px;
+}
+
+/* LIGHTBOX */
+
+.memory-viewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(39, 28, 20, 0.92);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease,
+                visibility 0.4s ease;
+    padding: 20px;
+}
+
+.memory-viewer.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* VIEWER CONTENT */
+
+.viewer-content {
+    position: relative;
+    text-align: center;
+    max-width: 90%;
+    max-height: 90vh;
+}
+
+.viewer-content img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 15px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+    transform: scale(0.8);
+    opacity: 0;
+    transition: transform 0.4s ease,
+                opacity 0.4s ease;
+}
+
+.memory-viewer.active .viewer-content img {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.viewer-counter {
+    color: #f5e5d4;
+    margin-top: 15px;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* BUTTONS */
+
+.viewer-btn {
+    position: fixed;
+    color: #fff4e8;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.viewer-btn:hover {
+    background: #b79574;
+    transform: scale(1.1);
+}
+
+.viewer-prev {
+    left: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.viewer-prev:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+.viewer-next {
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.viewer-close {
+    top: 25px;
+    right: 25px;
+}
+
+/* IMAGE TRANSITIONS */
+
+.viewer-content img.slide-next {
+    animation: slideNext 0.35s ease;
+}
+
+.viewer-content img.slide-prev {
+    animation: slidePrev 0.35s ease;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes starFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes dividerGlow {
+    from {
+        opacity: 0.5;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideNext {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slidePrev {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .memory-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .memory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .memory-card img {
+        height: 250px;
+    }
+
+    .gallery-intro h1 {
+        font-size: 28px;
+    }
+
+    .viewer-prev {
+        left: 8px;
+    }
+
+    .viewer-next {
+        right: 8px;
+    }
+
+    .viewer-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Memory Gallery</h1>
+    <p>Little moments, lovely people and beautiful memories that make my life meaningful.</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="family.html">My Family</a>
+    <a href="friends.html">Friends</a>
+    <a href="movies.html">Series / Movies</a>
+    <a href="interest.html">Interest</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact Me</a>
+</nav>
+
+<section class="memory-gallery">
+
+    <div class="gallery-intro">
+        <h1>My Memory Gallery ♡</h1>
+
+        <p>
+            Little moments, lovely people and beautiful memories
+            that make my life meaningful. Every picture holds
+            a story that I will always cherish.
+        </p>
+    </div>
+
+    <div class="memory-divider"></div>
+
+    <p class="gallery-instruction">
+        ✦ Click on any photo to view it in full size ♡ ✦
+    </p>
+
+    <div class="floating-star star1">✧</div>
+    <div class="floating-star star2">✦</div>
+    <div class="floating-star star3">✧</div>
+    <div class="floating-star star4">✦</div>
+
+    <div class="memory-grid">
+
+        <div class="memory-card">
+            <img src="gallery.jpeg" alt="Family Moments">
+            <h3>Family Moments</h3>
+            <p>
+                A precious moment spent with my mom and brother,
+                the people who hold a special place in my heart.
+            </p>
+        </div>
+
+        <div class="memory-card">
+            <img src="gallery1.jpeg" alt="Little One">
+            <h3>Little One</h3>
+            <p>
+                A sweet moment holding my little niece,
+                bringing a little extra happiness to my day.
+            </p>
+        </div>
+
+        <div class="memory-card">
+            <img src="gallery2.jpeg" alt="Coffee and Chill">
+            <h3>Coffee & Chill with my family</h3>
+            <p>
+                Simple moments of eating, drinking coffee and
+                spending quality time together with my family.
+            </p>
+        </div>
+
+        <div class="memory-card">
+            <img src="gallery3.jpeg" alt="Little Adventures">
+            <h3>Little Adventures</h3>
+            <p>
+                Exploring Concubine Lane in Ipoh, Perak and
+                enjoying the beauty of a little adventure.
+            </p>
+        </div>
+
+        <div class="memory-card">
+            <img src="gallery4.jpeg" alt="Campus Memories">
+            <h3>Campus Memories</h3>
+            <p>
+                Joining the Neon Run activity at UiTM with my
+                friends and making unforgettable memories together.
+            </p>
+        </div>
+
+        <div class="memory-card">
+            <img src="gallery5.jpeg" alt="Day Out">
+            <h3>A Day Out With My Cousin</h3>
+            <p>
+                Hanging out with my cousin, enjoying laughter,
+                conversations and lovely moments together.
+            </p>
+        </div>
+
+        <div class="memory-card">
+            <img src="gallery6.jpeg" alt="Pizza and Matcha">
+            <h3>Pizza and Matcha</h3>
+            <p>
+                My comfort food and favourite drink,
+                the little things that always make me feel happy.
+            </p>
+        </div>
+
+        <div class="memory-card">
+            <img src="gallery7.jpeg" alt="Golden Hour">
+            <h3>Golden Hour</h3>
+            <p>
+                A beautiful sunset by the sea, reminding me to
+                slow down and appreciate the little things in life.
+            </p>
+        </div>
+
+        <div class="memory-card">
+            <img src="gallery8.jpeg" alt="My Cat">
+            <h3>My Cat</h3>
+            <p>
+                My adorable cat Bobot, a little furry companion
+                who makes my days a little brighter.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- IMAGE VIEWER -->
+
+<div class="memory-viewer" id="memoryViewer">
+
+    <button class="viewer-btn viewer-close"
+    id="viewerClose" aria-label="Close">×</button>
+
+    <button class="viewer-btn viewer-prev"
+    id="viewerPrev" aria-label="Previous image">‹</button>
+
+    <div class="viewer-content">
+        <img src="" alt="Expanded gallery image" id="viewerImg">
+        <div class="viewer-counter" id="viewerCounter"></div>
+    </div>
+
+    <button class="viewer-btn viewer-next"
+    id="viewerNext" aria-label="Next image">›</button>
+
+</div>
+
+<footer>
+    <p>© 2026 My Personal Website</p>
+</footer>
+
+<script>
+
+/* REVEAL CARDS */
+
+const memoryCards = document.querySelectorAll(".memory-card");
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+memoryCards.forEach(card => {
+    observer.observe(card);
+});
+
+/* LIGHTBOX */
+
+const viewer = document.getElementById("memoryViewer");
+const viewerImg = document.getElementById("viewerImg");
+const viewerCounter = document.getElementById("viewerCounter");
+const closeBtn = document.getElementById("viewerClose");
+const prevBtn = document.getElementById("viewerPrev");
+const nextBtn = document.getElementById("viewerNext");
+
+const galleryImages = Array.from(
+    document.querySelectorAll(".memory-card img")
+);
+
+let currentIndex = 0;
+
+/* OPEN IMAGE */
+
+function openViewer(index) {
+    currentIndex = index;
+
+    viewer.classList.add("active");
+    document.body.style.overflow = "hidden";
+
+    showImage();
+}
+
+memoryCards.forEach((card, index) => {
+    card.addEventListener("click", () => {
+        openViewer(index);
+    });
+});
+
+/* DISPLAY IMAGE */
+
+function showImage(direction = "") {
+
+    viewerImg.src = galleryImages[currentIndex].src;
+
+    viewerCounter.textContent =
+        (currentIndex + 1) + " / " + galleryImages.length;
+
+    viewerImg.classList.remove("slide-next", "slide-prev");
+
+    void viewerImg.offsetWidth;
+
+    if (direction === "next") {
+        viewerImg.classList.add("slide-next");
+    }
+
+    if (direction === "prev") {
+        viewerImg.classList.add("slide-prev");
+    }
+}
+
+/* NEXT */
+
+function nextImage() {
+    currentIndex++;
+
+    if (currentIndex >= galleryImages.length) {
+        currentIndex = 0;
+    }
+
+    showImage("next");
+}
+
+/* PREVIOUS */
+
+function prevImage() {
+    currentIndex--;
+
+    if (currentIndex < 0) {
+        currentIndex = galleryImages.length - 1;
+    }
+
+    showImage("prev");
+}
+
+/* BUTTONS */
+
+nextBtn.addEventListener("click", nextImage);
+prevBtn.addEventListener("click", prevImage);
+
+/* CLOSE */
+
+function closeViewer() {
+    viewer.classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+closeBtn.addEventListener("click", closeViewer);
+
+/* CLICK OUTSIDE IMAGE */
+
+viewer.addEventListener("click", function(event) {
+    if (event.target === viewer) {
+        closeViewer();
+    }
+});
+
+/* KEYBOARD */
+
+document.addEventListener("keydown", function(event) {
+
+    if (!viewer.classList.contains("active")) return;
+
+    if (event.key === "ArrowRight") {
+        nextImage();
+    }
+
+    if (event.key === "ArrowLeft") {
+        prevImage();
+    }
+
+    if (event.key === "Escape") {
+        closeViewer();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

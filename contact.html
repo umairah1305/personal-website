@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact Me</title>
+<meta charset="UTF-8">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f5eee5;
+    font-family: Georgia, serif;
+    color: #5c4033;
+    margin: 0;
+}
+
+/* HEADER */
+
+body header {
+    background-color: #6b4226 !important;
+    color: #f5eee5 !important;
+    text-align: center !important;
+    padding: 35px 20px !important;
+    margin: 0 !important;
+}
+
+body header h1 {
+    color: #f5eee5 !important;
+    font-size: 40px !important;
+    letter-spacing: 3px !important;
+    margin: 0 0 12px !important;
+}
+
+body header p {
+    color: #e8d5c0 !important;
+    font-size: 16px !important;
+    letter-spacing: 1px !important;
+    margin: 0 !important;
+}
+
+/* NAVIGATION */
+
+body nav {
+    background-color: #a67c52 !important;
+    text-align: center !important;
+    padding: 25px 10px !important;
+    margin: 15px 25px !important;
+    border-radius: 18px !important;
+}
+
+body nav a {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-weight: bold !important;
+    padding: 12px 15px !important;
+    margin: 5px !important;
+    display: inline-block !important;
+    transition: 0.3s ease !important;
+}
+
+body nav a:hover {
+    background-color: #d5c1a5 !important;
+    color: #49382e !important;
+    border-radius: 10px !important;
+    transform: translateY(-2px) !important;
+}
+
+/* CONTACT CONTENT */
+
+.contact-page {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.contact-heading {
+    display: none;
+}
+
+.scrapbook {
+    background-color: #e8d9c7;
+    border-radius: 30px;
+    padding: 35px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(91, 61, 39, 0.10);
+}
+
+.paper {
+    background-color: #fffaf3;
+    padding: 40px;
+    border-radius: 20px;
+    position: relative;
+    transform: rotate(-1deg);
+    box-shadow: 0 8px 20px rgba(91, 61, 39, 0.10);
+}
+
+.paper::before {
+    content: "✦";
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 35px;
+    color: #b28c69;
+}
+
+.note-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #876344;
+}
+
+.contact-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.contact-item {
+    background-color: #eadbc9;
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px dashed #b79a7b;
+    transition: 0.35s;
+}
+
+.contact-item:nth-child(2) {
+    background-color: #f1e5d7;
+}
+
+.contact-item:nth-child(3) {
+    background-color: #dfcbb5;
+}
+
+.contact-item:nth-child(4) {
+    background-color: #f4e8d9;
+}
+
+.contact-item:hover {
+    transform: translateY(-8px) rotate(1deg);
+    box-shadow: 0 8px 18px rgba(91, 61, 39, 0.12);
+}
+
+.contact-item .icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.contact-item h3 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    color: #79563b;
+}
+
+.contact-item a {
+    color: #76543c;
+    text-decoration: none;
+    word-break: break-word;
+}
+
+.contact-item a:hover {
+    text-decoration: underline;
+}
+
+.contact-item p {
+    line-height: 1.7;
+    margin: 0;
+}
+
+.sticker {
+    text-align: center;
+    font-size: 22px;
+    margin-top: 30px;
+    color: #a27b56;
+}
+
+.bottom-note {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #80644d;
+}
+
+.hello {
+    display: inline-block;
+    margin-top: 15px;
+    background-color: #b99a7b;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.hello:hover {
+    background-color: #876344;
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #876344;
+}
+
+/* ANIMATION */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.floating {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 700px) {
+
+    .contact-list {
+        grid-template-columns: 1fr;
+    }
+
+    .paper {
+        padding: 25px;
+    }
+
+    .scrapbook {
+        padding: 20px;
+    }
+
+    body header h1 {
+        font-size: 30px !important;
+    }
+
+    body nav a {
+        margin: 5px !important;
+        padding: 8px 10px !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Let's Connect ♡</h1>
+    <p>A little corner where you can find me.</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About Me</a>
+<a href="family.html">My Family</a>
+<a href="friends.html">Friends</a>
+<a href="movies.html">Series / Movies</a>
+<a href="interest.html">Interest</a>
+<a href="gallery.html">Gallery</a>
+<a href="contact.html">Contact Me</a>
+</nav>
+
+<div class="contact-page">
+
+    <div class="scrapbook">
+
+        <div class="paper">
+
+            <h2 class="note-title">
+                <span class="floating">✿</span>
+                Get in Touch With Me
+            </h2>
+
+            <div class="contact-list">
+
+                <div class="contact-item">
+                    <div class="icon">☎</div>
+                    <h3>Phone Number</h3>
+                    <p>
+                    <a href="tel:0146940406">
+                    0146940406
+                    </a>
+                    </p>
+                </div>
+
+                <div class="contact-item">
+                    <div class="icon">♡</div>
+                    <h3>Instagram</h3>
+                    <p>
+                    <a href="https://instagram.com/umyrh.aishh"
+                    target="_blank">
+                    @umyrh.aishh
+                    </a>
+                    </p>
+                </div>
+
+                <div class="contact-item">
+                    <div class="icon">✉</div>
+                    <h3>Email</h3>
+                    <p>
+                    <a href="mailto:umairahaishah03@gmail.com">
+                    umairahaishah03@gmail.com
+                    </a>
+                    </p>
+                </div>
+
+                <div class="contact-item">
+                    <div class="icon">⌂</div>
+                    <h3>Location</h3>
+                    <p>
+                    Kemaman, Terengganu, Malaysia
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="sticker">
+                ♡ &nbsp; little things, lovely connections &nbsp; ♡
+            </div>
+
+        </div>
+    </div>
+
+    <div class="bottom-note">
+        Thank you for visiting my little website!<br>
+        Feel free to reach out and say hello.
+
+        <br>
+
+        <a class="hello"
+        href="mailto:umairahaishah03@gmail.com">
+        Say Hello ♡
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    <p>♡2026 My Personal Website ♡</p>
+</footer>
+
+</body>
+</html>

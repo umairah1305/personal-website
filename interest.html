@@ -1,0 +1,726 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Interest</title>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="style.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f5eee5;
+    color: #634b38;
+    font-family: Georgia, serif;
+    margin: 0;
+}
+
+/* HEADER */
+
+body header {
+    background-color: #6b4226 !important;
+    color: #f5eee5 !important;
+    text-align: center !important;
+    padding: 35px 20px !important;
+    margin: 0 !important;
+}
+
+body header h1 {
+    color: #f5eee5 !important;
+    font-size: 40px !important;
+    letter-spacing: 3px !important;
+    margin: 0 0 12px !important;
+}
+
+body header p {
+    color: #e8d5c0 !important;
+    font-size: 16px !important;
+    letter-spacing: 1px !important;
+    margin: 0 !important;
+}
+
+/* NAVIGATION */
+
+body nav {
+    text-align: center !important;
+    background-color: #a67c52 !important;
+    padding: 25px 10px !important;
+    margin: 15px 25px !important;
+    border-radius: 18px !important;
+}
+
+body nav a {
+    text-decoration: none !important;
+    color: #ffffff !important;
+    font-weight: bold !important;
+    padding: 12px 15px !important;
+    margin: 5px !important;
+    display: inline-block !important;
+    transition: 0.3s ease !important;
+}
+
+body nav a:hover {
+    background-color: #d5c1a5 !important;
+    color: #49382e !important;
+    border-radius: 10px !important;
+    transform: translateY(-2px) !important;
+}
+
+/* MAIN */
+
+.interest-container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* SECTION */
+
+.interest-section {
+    background-color: #e9d9c8;
+    padding: 30px;
+    border-radius: 25px;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 20px rgba(92, 62, 39, 0.08);
+    animation: fadeUp 1s ease;
+    transition: 0.4s;
+}
+
+.interest-section:hover {
+    box-shadow: 0 12px 25px rgba(92, 62, 39, 0.13);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 27px;
+    color: #76543c;
+    margin-bottom: 10px;
+}
+
+.section-desc {
+    text-align: center;
+    color: #92745d;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* PHOTOGRAPHY 3D CAROUSEL */
+
+.photo-carousel {
+    position: relative;
+    width: 100%;
+    height: 390px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+    margin: 20px auto 10px;
+    overflow: hidden;
+}
+
+.photo-carousel-inner {
+    position: relative;
+    width: 220px;
+    height: 290px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+}
+
+.photo-card {
+    position: absolute;
+    width: 220px;
+    height: 290px;
+    background: #fffaf3;
+    padding: 12px 12px 18px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(92, 62, 39, 0.18);
+    overflow: hidden;
+    backface-visibility: hidden;
+    transition: transform 0.7s ease, opacity 0.7s ease;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.photo-card p {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 15px;
+    color: #876344;
+}
+
+/* CAROUSEL BUTTONS */
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background-color: #b28c69;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 20;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(92, 62, 39, 0.15);
+}
+
+.carousel-btn:hover {
+    background-color: #76543c;
+    transform: translateY(-50%) scale(1.12);
+}
+
+.carousel-btn.prev {
+    left: 5px;
+}
+
+.carousel-btn.next {
+    right: 5px;
+}
+
+/* PHOTO INSTRUCTION */
+
+.photo-instruction {
+    text-align: center;
+    font-size: 13px;
+    font-style: italic;
+    letter-spacing: 1px;
+    color: #9b7653;
+    margin-top: 5px;
+}
+
+/* MUSIC */
+
+.music-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.music-card {
+    background: #fffaf3;
+    border-radius: 16px;
+    padding: 18px;
+    transition: 0.4s;
+}
+
+.music-card:hover {
+    transform: translateY(-5px);
+}
+
+.music-card h3 {
+    font-size: 17px;
+    margin-top: 0;
+    color: #79563b;
+}
+
+.music-card audio {
+    width: 100%;
+    height: 40px;
+}
+
+.equalizer {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 5px;
+    height: 25px;
+    margin-bottom: 15px;
+}
+
+.equalizer span {
+    width: 5px;
+    height: 10px;
+    background-color: #b28c69;
+    border-radius: 5px;
+    animation: sound 0.8s ease-in-out infinite alternate;
+}
+
+.equalizer span:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.equalizer span:nth-child(3) {
+    animation-delay: .4s;
+}
+
+.equalizer span:nth-child(4) {
+    animation-delay: .1s;
+}
+
+.equalizer span:nth-child(5) {
+    animation-delay: .3s;
+}
+
+/* CAMPING */
+
+.camping-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.camping-layout img {
+    width: 100%;
+    max-width: 350px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 8px 15px rgba(92, 62, 39, 0.12);
+    transition: 0.4s;
+}
+
+.camping-layout img:hover {
+    transform: scale(1.04);
+}
+
+.camping-layout video {
+    width: 100%;
+    max-width: 450px;
+    max-height: 300px;
+    object-fit: contain;
+    background: #d8c5b2;
+    border-radius: 18px;
+    display: block;
+    margin: auto;
+}
+
+/* TRAVEL */
+
+.travel-frame {
+    max-width: 650px;
+    margin: auto;
+    background-color: #fffaf3;
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 8px 18px rgba(92, 62, 39, 0.12);
+    transition: 0.4s;
+}
+
+.travel-frame:hover {
+    transform: translateY(-6px);
+}
+
+.travel-frame video {
+    width: 100%;
+    max-height: 380px;
+    object-fit: contain;
+    background-color: #d9c6b3;
+    border-radius: 13px;
+    display: block;
+}
+
+/* DECORATION */
+
+.decor {
+    text-align: center;
+    color: #a27b56;
+    font-size: 23px;
+    margin-top: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #876344;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes sound {
+    from {
+        height: 5px;
+    }
+
+    to {
+        height: 24px;
+    }
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 750px) {
+
+    .photo-carousel {
+        height: 350px;
+    }
+
+    .photo-carousel-inner {
+        width: 190px;
+        height: 260px;
+    }
+
+    .photo-card {
+        width: 190px;
+        height: 260px;
+    }
+
+    .photo-card img {
+        height: 190px;
+    }
+
+    .camping-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .music-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body header h1 {
+        font-size: 35px !important;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .interest-container {
+        padding: 15px;
+    }
+
+    .interest-section {
+        padding: 20px;
+    }
+
+    .carousel-btn.prev {
+        left: 0;
+    }
+
+    .carousel-btn.next {
+        right: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+<h1>My Little Interests ♡</h1>
+<p>A collection of little things that make me happy.</p>
+<div class="decor">✧ ⋆｡˚ ☁︎ ˚｡⋆ ✧</div>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About Me</a>
+<a href="family.html">My Family</a>
+<a href="friends.html">Friends</a>
+<a href="movies.html">Series / Movies</a>
+<a href="interest.html">Interest</a>
+<a href="gallery.html">Gallery</a>
+<a href="contact.html">Contact Me</a>
+</nav>
+
+<div class="interest-container">
+
+<!-- PHOTOGRAPHY -->
+
+<div class="interest-section">
+
+<h2 class="section-title">
+I Love Taking Aesthetic Photos
+</h2>
+
+<p class="section-desc">
+Capturing little moments, beautiful places and things
+that catch my eye through photography.
+</p>
+
+<div class="photo-carousel">
+
+<button class="carousel-btn prev" onclick="movePhoto(-1)">&#10094;</button>
+
+<div class="photo-carousel-inner" id="photoCarousel">
+
+<div class="photo-card">
+<img src="photo.jpeg" alt="Photography">
+<p>Sunset and Lake ♡</p>
+</div>
+
+<div class="photo-card">
+<img src="photo1.jpeg" alt="Photography">
+<p>Beautiful sea</p>
+</div>
+
+<div class="photo-card">
+<img src="photo2.jpeg" alt="Photography">
+<p>Aesthetic Beach Cafe</p>
+</div>
+
+<div class="photo-card">
+<img src="photo3.jpeg" alt="Photography">
+<p>Cafe at Perak</p>
+</div>
+
+<div class="photo-card">
+<img src="photo4.jpeg" alt="Photography">
+<p>Random things</p>
+</div>
+
+<div class="photo-card">
+<img src="photo5.jpeg" alt="Photography">
+<p>Beautiful Buildings ♡</p>
+</div>
+
+</div>
+
+<button class="carousel-btn next" onclick="movePhoto(1)">&#10095;</button>
+
+</div>
+
+<p class="photo-instruction">
+✧ Click the arrows to explore my photos ♡ ✧
+</p>
+
+<div class="decor">✿ ✿ ✿</div>
+
+</div>
+
+<!-- MUSIC -->
+
+<div class="interest-section">
+
+<h2 class="section-title">
+Listening to My Favourite Songs
+</h2>
+
+<p class="section-desc">
+Music is one of my favourite ways to relax,
+enjoy my free time and improve my mood.
+</p>
+
+<div class="music-grid">
+
+<div class="music-card">
+<div class="equalizer">
+<span></span><span></span><span></span><span></span><span></span>
+</div>
+<h3>My Chemical Romance-Disenchanted ♫</h3>
+<audio controls>
+<source src="englishsong.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<div class="music-card">
+<div class="equalizer">
+<span></span><span></span><span></span><span></span><span></span>
+</div>
+<h3>Secondhand Serenade-Fall For You ♫</h3>
+<audio controls>
+<source src="englishsong1.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<div class="music-card">
+<div class="equalizer">
+<span></span><span></span><span></span><span></span><span></span>
+</div>
+<h3>Noh Salleh and Aina Abdul-Sang Penikam ♫</h3>
+<audio controls>
+<source src="malaysong.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<div class="music-card">
+<div class="equalizer">
+<span></span><span></span><span></span><span></span><span></span>
+</div>
+<h3>Ari Lesmana-Sesi Potret ♫</h3>
+<audio controls>
+<source src="malaysong1.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+</div>
+
+<div class="decor">♫ ♪ ♡ ♪ ♫</div>
+
+</div>
+
+<!-- CAMPING -->
+
+<div class="interest-section">
+
+<h2 class="section-title">
+Going Camping with My Family
+</h2>
+
+<p class="section-desc">
+Camping with my family is one of the activities
+I enjoy because it gives me time to relax,
+explore nature and create memories together.
+</p>
+
+<div class="camping-layout">
+
+<div>
+<img src="camping1.jpeg" alt="Camping with family">
+</div>
+
+<div>
+<video controls>
+<source src="campingvid.mp4" type="video/mp4">
+Your browser does not support video.
+</video>
+</div>
+
+</div>
+
+<div class="decor">☁︎ ✧ ⛺ ✧ ☁︎</div>
+
+</div>
+
+<!-- TRAVEL -->
+
+<div class="interest-section">
+
+<h2 class="section-title">
+My Travel Memories
+</h2>
+
+<p class="section-desc">
+I love exploring new places, enjoying the scenery
+and collecting beautiful memories along the way.
+</p>
+
+<div class="travel-frame">
+
+<video controls>
+<source src="travel.mp4" type="video/mp4">
+Your browser does not support video.
+</video>
+
+</div>
+
+<div class="decor">✈︎ ♡ ✈︎</div>
+
+</div>
+
+</div>
+
+<footer>
+<p>♡2026 My Personal Website ♡</p>
+</footer>
+
+<script>
+
+/* 3D PHOTO CAROUSEL */
+
+const photoCarousel = document.getElementById("photoCarousel");
+const photoCards = document.querySelectorAll("#photoCarousel .photo-card");
+
+let photoIndex = 0;
+let photoTimer;
+
+function arrangePhotos() {
+
+    const total = photoCards.length;
+    const angle = 360 / total;
+    const radius = 320;
+
+    photoCards.forEach((card, index) => {
+
+        const currentAngle = angle * (index - photoIndex);
+
+        card.style.transform =
+            `rotateY(${currentAngle}deg) translateZ(${radius}px)`;
+
+        const distance = Math.abs(index - photoIndex);
+
+        card.style.opacity = "1";
+        card.style.zIndex = total - distance;
+
+    });
+
+}
+
+function movePhoto(direction) {
+
+    photoIndex += direction;
+
+    if (photoIndex >= photoCards.length) {
+        photoIndex = 0;
+    }
+
+    if (photoIndex < 0) {
+        photoIndex = photoCards.length - 1;
+    }
+
+    arrangePhotos();
+
+    resetPhotoTimer();
+}
+
+function resetPhotoTimer() {
+
+    clearInterval(photoTimer);
+
+    photoTimer = setInterval(() => {
+
+        movePhotoAuto();
+
+    }, 4000);
+
+}
+
+function movePhotoAuto() {
+
+    photoIndex++;
+
+    if (photoIndex >= photoCards.length) {
+        photoIndex = 0;
+    }
+
+    arrangePhotos();
+
+}
+
+arrangePhotos();
+resetPhotoTimer();
+
+</script>
+
+</body>
+</html>

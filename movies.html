@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Movies</title>
+    <link rel="stylesheet" href="style.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #f5eee5;
+    color: #5b4030;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 45px 20px 25px;
+}
+
+header h1 {
+    font-size: 38px;
+    color: #76543b;
+}
+
+header p {
+    color: #9b7653;
+    letter-spacing: 2px;
+}
+
+/* NAVIGATION */
+nav {
+    text-align: center;
+    background: #e8d5c0;
+    padding: 16px;
+    border-radius: 20px;
+    margin: 15px 25px;
+}
+
+nav a {
+    color: #6b4226;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    margin: 7px 10px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #b08058;
+    transform: translateY(-3px);
+}
+
+/* MAIN */
+.movie-container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #98785d;
+    margin-bottom: 35px;
+}
+
+/* FEATURE */
+.feature {
+    background: linear-gradient(135deg, #e8d5c0, #f8f1e8);
+    border: 1px solid #d6bda5;
+    border-radius: 25px;
+    padding: 30px;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(90,60,40,0.08);
+    animation: fadeIn 0.6s ease;
+}
+
+.feature img {
+    width: 230px;
+    max-width: 40%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(60,40,30,0.2);
+}
+
+.feature-info {
+    flex: 1;
+}
+
+.feature-info h2 {
+    font-size: 32px;
+    margin-top: 0;
+    color: #65452f;
+}
+
+.rating {
+    color: #a47739;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.genre {
+    display: inline-block;
+    background: #c8a989;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.feature-info p {
+    line-height: 1.8;
+    color: #735741;
+}
+
+.selected-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #9b7653;
+}
+
+/* CAROUSEL */
+.carousel-title {
+    text-align: center;
+    margin-top: 55px;
+    margin-bottom: 20px;
+    color: #76543b;
+}
+
+.carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.carousel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    width: 100%;
+    overflow: hidden;
+    padding: 25px 10px;
+}
+
+.movie-card {
+    flex: 0 0 220px;
+    height: 330px;
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.5s ease,
+                opacity 0.5s ease,
+                box-shadow 0.5s ease;
+    transform: scale(0.85);
+    opacity: 0.65;
+    box-shadow: 0 8px 20px rgba(70,40,20,0.15);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-card.active {
+    transform: scale(1.08);
+    opacity: 1;
+    box-shadow: 0 15px 30px rgba(70,40,20,0.25);
+}
+
+.movie-card:hover {
+    transform: scale(1.12);
+    opacity: 1;
+}
+
+.movie-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 45%;
+    background: linear-gradient(transparent, rgba(25,15,10,0.8));
+    pointer-events: none;
+}
+
+.card-title {
+    position: absolute;
+    bottom: 18px;
+    left: 12px;
+    right: 12px;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    z-index: 2;
+    font-size: 16px;
+}
+
+/* BUTTONS */
+.arrow {
+    background: #9b7653;
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 24px;
+    transition: 0.3s;
+    flex-shrink: 0;
+}
+
+.arrow:hover {
+    background: #6b4226;
+    transform: scale(1.1);
+}
+
+.instructions {
+    text-align: center;
+    color: #98785d;
+    font-size: 14px;
+    margin-top: 15px;
+    letter-spacing: 1px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    color: #98785d;
+    padding: 35px 15px;
+    margin-top: 40px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes posterIn {
+    from {
+        opacity: 0.4;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+    .feature {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .feature img {
+        width: 220px;
+        max-width: 100%;
+        height: 320px;
+    }
+
+    .carousel {
+        gap: 8px;
+    }
+
+    .movie-card {
+        flex: 0 0 170px;
+        height: 260px;
+    }
+
+    .movie-card.active {
+        transform: scale(1.05);
+    }
+
+    .arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Favourite Movies & Series</h1>
+    <p>Stories I love watching ♡</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="family.html">My Family</a>
+    <a href="friends.html">Friends</a>
+    <a href="movies.html">Series / Movies</a>
+    <a href="interest.html">Interest</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact Me</a>
+</nav>
+
+<div class="movie-container">
+
+    <h2 class="section-title">My Movie Collection ♡</h2>
+
+    <p class="subtitle">
+        A little collection of stories I enjoy
+    </p>
+
+    <!-- FEATURED MOVIE -->
+    <div class="feature" id="feature">
+
+        <img src="movie.jpeg" id="featuredImage" alt="Parasite poster">
+
+        <div class="feature-info">
+
+            <span class="selected-label">MY PICK</span>
+
+            <h2 id="featuredTitle">Parasite</h2>
+
+            <div class="rating" id="featuredRating">
+                ★ 9.0 / 10
+            </div>
+
+            <span class="genre" id="featuredGenre">
+                Thriller / Drama
+            </span>
+
+            <p id="featuredDescription">
+                A clever and unpredictable story that explores
+                social inequality, family and ambition.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- CAROUSEL -->
+    <h2 class="carousel-title">My top 3 Favourite Movies</h2>
+
+    <div class="carousel-wrapper">
+
+        <button class="arrow" id="prevBtn" aria-label="Previous movie">
+            &#10094;
+        </button>
+
+        <div class="carousel" id="carousel">
+
+            <div class="movie-card active" data-index="0">
+                <img src="movie.jpeg" alt="Parasite poster">
+                <div class="card-title">Parasite</div>
+            </div>
+
+            <div class="movie-card" data-index="1">
+                <img src="movie1.jpeg" alt="Colony poster">
+                <div class="card-title">Colony</div>
+            </div>
+
+            <div class="movie-card" data-index="2">
+                <img src="movie2.jpeg" alt="Money Heist poster">
+                <div class="card-title">Money Heist</div>
+            </div>
+
+        </div>
+
+        <button class="arrow" id="nextBtn" aria-label="Next movie">
+            &#10095;
+        </button>
+
+    </div>
+
+    <p class="instructions">
+        Click a poster or use the arrows to explore my favourite movies ♡
+    </p>
+
+</div>
+
+<footer>
+    <p>2026 My Personal Website</p>
+</footer>
+
+<script>
+
+const movies = [
+    {
+        title: "Parasite",
+        image: "movie.jpeg",
+        rating: "★ 9.0 / 10",
+        genre: "Thriller / Drama",
+        description: "A clever and unpredictable story that explores social inequality, family and ambition."
+    },
+    {
+        title: "Colony",
+        image: "movie1.jpeg",
+        rating: "★ 8.5 / 10",
+        genre: "Sci-Fi / Thriller",
+        description: "A suspenseful science-fiction story filled with mystery, survival and unexpected events."
+    },
+    {
+        title: "Money Heist",
+        image: "movie2.jpeg",
+        rating: "★ 9.2 / 10",
+        genre: "Crime / Thriller",
+        description: "A thrilling series featuring carefully planned heists, unexpected twists and unforgettable characters."
+    }
+];
+
+let currentIndex = 0;
+
+const cards = document.querySelectorAll(".movie-card");
+
+function showMovie(index) {
+
+    currentIndex = (index + movies.length) % movies.length;
+
+    const movie = movies[currentIndex];
+
+    document.getElementById("featuredImage").src = movie.image;
+    document.getElementById("featuredImage").alt = movie.title + " poster";
+
+    document.getElementById("featuredTitle").textContent = movie.title;
+    document.getElementById("featuredRating").textContent = movie.rating;
+    document.getElementById("featuredGenre").textContent = movie.genre;
+    document.getElementById("featuredDescription").textContent = movie.description;
+
+    cards.forEach((card, i) => {
+
+        card.classList.toggle("active", i === currentIndex);
+
+    });
+
+    document.getElementById("feature").style.animation = "none";
+
+    void document.getElementById("feature").offsetWidth;
+
+    document.getElementById("feature").style.animation = "fadeIn 0.6s ease";
+
+}
+
+document.getElementById("prevBtn").addEventListener("click", function() {
+    showMovie(currentIndex - 1);
+});
+
+document.getElementById("nextBtn").addEventListener("click", function() {
+    showMovie(currentIndex + 1);
+});
+
+cards.forEach((card, i) => {
+
+    card.addEventListener("click", function() {
+        showMovie(i);
+    });
+
+});
+
+showMovie(0);
+
+</script>
+
+</body>
+</html>

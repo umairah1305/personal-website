@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Me</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+
+<style>
+
+/* ===== ABOUT ME PAGE ===== */
+
+.about-slider-page {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+    color: #654b37;
+    font-family: Georgia, serif;
+}
+
+/* NAVIGATION */
+
+nav {
+    text-align: center;
+    background-color: #e8d5c0;
+    padding: 18px 10px;
+    margin: 15px 25px;
+    border-radius: 18px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #6b4226;
+    font-weight: bold;
+    margin: 8px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #b7835a;
+    transform: translateY(-3px);
+}
+
+/* HEADER */
+
+.about-heading {
+    text-align: center;
+    padding: 35px 10px 15px;
+    animation: aboutFade 1s ease;
+}
+
+.about-heading h1 {
+    font-size: 45px;
+    color: #76543c;
+    margin-bottom: 10px;
+}
+
+.about-heading p {
+    color: #92745d;
+}
+
+/* 3D SLIDER */
+
+.photo-slider-section {
+    background-color: #e9d9c8;
+    padding: 35px 25px;
+    border-radius: 28px;
+    margin: 25px auto 45px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(92, 62, 39, 0.10);
+}
+
+.photo-slider-title {
+    text-align: center;
+    color: #76543c;
+    margin-bottom: 5px;
+}
+
+.photo-slider-subtitle {
+    text-align: center;
+    color: #92745d;
+    font-size: 14px;
+}
+
+.carousel {
+    position: relative;
+    max-width: 850px;
+    height: 380px;
+    margin: 25px auto 10px;
+    perspective: 1200px;
+}
+
+.carousel-card {
+    position: absolute;
+    width: 250px;
+    height: 320px;
+    left: 50%;
+    top: 50%;
+    margin-left: -125px;
+    margin-top: -160px;
+    background: #fffaf3;
+    padding: 12px 12px 20px;
+    border-radius: 17px;
+    box-shadow: 0 12px 30px rgba(70, 48, 32, 0.18);
+    transition:
+        transform 0.65s cubic-bezier(.22,.61,.36,1),
+        opacity 0.65s ease,
+        filter 0.65s ease;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.carousel-card img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.carousel-card .photo-caption {
+    text-align: center;
+    color: #876344;
+    font-size: 13px;
+    padding-top: 12px;
+}
+
+/* CARD POSITIONS */
+
+.carousel-card[data-position="0"] {
+    transform: translateX(0) scale(1);
+    z-index: 5;
+    opacity: 1;
+    filter: none;
+}
+
+.carousel-card[data-position="-1"] {
+    transform: translateX(-190px) scale(0.82) rotateY(18deg);
+    z-index: 4;
+    opacity: 0.85;
+    filter: brightness(0.85);
+}
+
+.carousel-card[data-position="1"] {
+    transform: translateX(190px) scale(0.82) rotateY(-18deg);
+    z-index: 4;
+    opacity: 0.85;
+    filter: brightness(0.85);
+}
+
+.carousel-card[data-position="-2"] {
+    transform: translateX(-330px) scale(0.65) rotateY(28deg);
+    z-index: 2;
+    opacity: 0.55;
+    filter: brightness(0.70);
+}
+
+.carousel-card[data-position="2"] {
+    transform: translateX(330px) scale(0.65) rotateY(-28deg);
+    z-index: 2;
+    opacity: 0.55;
+    filter: brightness(0.70);
+}
+
+.carousel-card[data-position="hidden"] {
+    transform: translateX(0) scale(0.4);
+    z-index: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* BUTTONS */
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 10px;
+}
+
+.carousel-btn {
+    background-color: #b28c69;
+    border: none;
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 23px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.carousel-btn:hover {
+    background-color: #76543c;
+    transform: scale(1.12);
+}
+
+.carousel-counter {
+    color: #876344;
+    font-size: 14px;
+    min-width: 45px;
+    text-align: center;
+}
+
+.carousel-instruction {
+    text-align: center;
+    font-size: 13px;
+    color: #92745d;
+    margin-top: 18px;
+    letter-spacing: 0.3px;
+}
+
+/* CONTENT BOXES */
+
+.about-box {
+    background-color: #fffaf3;
+    padding: 30px;
+    border-radius: 22px;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 18px rgba(92, 62, 39, 0.08);
+    animation: aboutFade 1s ease;
+}
+
+.about-box h2 {
+    color: #76543c;
+    margin-top: 0;
+}
+
+.about-box p {
+    line-height: 1.9;
+    color: #765b45;
+    text-align: justify;
+}
+
+/* EDUCATION */
+
+.education-section {
+    background-color: #e9d9c8;
+    padding: 30px;
+    border-radius: 25px;
+    margin-bottom: 30px;
+}
+
+.education-section h2 {
+    text-align: center;
+    color: #76543c;
+    margin-bottom: 25px;
+}
+
+.education-card {
+    background-color: #fffaf3;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 18px;
+    border-left: 5px solid #b28c69;
+    transition: 0.35s;
+}
+
+.education-card:hover {
+    transform: translateX(7px);
+    box-shadow: 0 6px 15px rgba(92, 62, 39, 0.10);
+}
+
+.education-card h3 {
+    color: #79563b;
+    margin-top: 0;
+}
+
+.education-card p {
+    line-height: 1.7;
+}
+
+/* ANIMATION */
+
+@keyframes aboutFade {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 700px) {
+
+    .carousel {
+        height: 340px;
+    }
+
+    .carousel-card {
+        width: 210px;
+        height: 280px;
+        margin-left: -105px;
+        margin-top: -140px;
+    }
+
+    .carousel-card img {
+        height: 230px;
+    }
+
+    .carousel-card[data-position="-1"] {
+        transform: translateX(-125px) scale(0.75) rotateY(18deg);
+    }
+
+    .carousel-card[data-position="1"] {
+        transform: translateX(125px) scale(0.75) rotateY(-18deg);
+    }
+
+    .carousel-card[data-position="-2"] {
+        transform: translateX(-210px) scale(0.55) rotateY(28deg);
+    }
+
+    .carousel-card[data-position="2"] {
+        transform: translateX(210px) scale(0.55) rotateY(-28deg);
+    }
+
+    .about-heading h1 {
+        font-size: 35px;
+    }
+
+    .about-box,
+    .education-section {
+        padding: 22px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="about-heading">
+    <h1>About Me</h1>
+    <p>Getting to know me a little better ♡</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="family.html">My Family</a>
+    <a href="friends.html">Friends</a>
+    <a href="movies.html">Series / Movies</a>
+    <a href="interest.html">Interest</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact Me</a>
+</nav>
+
+<div class="about-slider-page">
+
+<!-- 5 PICTURE CAROUSEL -->
+
+<section class="photo-slider-section">
+
+    <h2 class="photo-slider-title">
+        ♡ My Photo Collection ♡
+    </h2>
+
+    <p class="photo-slider-subtitle">
+        A few little moments of me
+    </p>
+
+    <div class="carousel" id="aboutCarousel">
+
+        <div class="carousel-card">
+            <img src="about1.jpeg" alt="My photo 1">
+            <div class="photo-caption">Photo 1 ♡</div>
+        </div>
+
+        <div class="carousel-card">
+            <img src="about2.jpeg" alt="My photo 2">
+            <div class="photo-caption">Photo 2 ♡</div>
+        </div>
+
+        <div class="carousel-card">
+            <img src="about3.jpeg" alt="My photo 3">
+            <div class="photo-caption">Photo 3 ♡</div>
+        </div>
+
+        <div class="carousel-card">
+            <img src="about4.jpeg" alt="My photo 4">
+            <div class="photo-caption">Photo 4 ♡</div>
+        </div>
+
+        <div class="carousel-card">
+            <img src="about5.jpeg" alt="My photo 5">
+            <div class="photo-caption">Photo 5 ♡</div>
+        </div>
+
+    </div>
+
+    <div class="carousel-controls">
+
+        <button class="carousel-btn" id="prevPhoto" aria-label="Previous photo">
+            &#10094;
+        </button>
+
+        <span class="carousel-counter" id="photoCounter">
+            1 / 5
+        </span>
+
+        <button class="carousel-btn" id="nextPhoto" aria-label="Next photo">
+            &#10095;
+        </button>
+
+    </div>
+
+    <p class="carousel-instruction">
+        Click the left or right arrow to explore my photo collection ♡
+    </p>
+
+</section>
+
+<!-- INTRODUCTION -->
+
+<div class="about-box">
+
+    <h2>✨ A Little About Me ✨</h2>
+
+    <p>
+        Hello! My name is Siti Umairah Aishah Binti Bani Ismail.
+        I am someone who loves collecting memories, enjoying
+        beautiful moments and discovering new things in life.
+        I believe happiness can be found in the simplest things,
+        from spending time with loved ones to enjoying the little
+        moments that make each day special.
+    </p>
+
+    <p>
+        I enjoy exploring new places, listening to my favourite
+        songs, taking aesthetic photos and spending time with
+        the people I care about. This website is a small
+        collection of the things, people and memories that
+        are meaningful to me. ♡
+    </p>
+
+</div>
+
+<!-- DREAMS -->
+
+<div class="about-box">
+
+    <h2>🌷 My Dreams & Goals 🌷</h2>
+
+    <p>
+        My biggest dream is to become a successful person
+        and make my parents proud. I hope to build a
+        comfortable life, achieve my personal goals and
+        become someone my family can always be proud of.
+    </p>
+
+    <p>
+        I wish to travel to different places, experience
+        new adventures and create unforgettable memories
+        with my loved ones. I also want to continue learning,
+        growing and becoming a better version of myself
+        every day.
+    </p>
+
+    <p>
+        No matter how difficult the journey may be,
+        I hope to keep moving forward and never give up
+        on the dreams I believe in. 💫
+    </p>
+
+</div>
+
+<!-- EDUCATION -->
+
+<div class="education-section">
+
+    <h2>🎓 My Education</h2>
+
+    <div class="education-card">
+        <h3>📚 Primary School</h3>
+        <p>SK Bukit Kuang</p>
+        <p>Kemaman, Terengganu</p>
+    </div>
+
+    <div class="education-card">
+        <h3>🏫 High School</h3>
+        <p>SMK Bukit Kuang</p>
+        <p>Kemaman, Terengganu</p>
+    </div>
+
+    <div class="education-card">
+        <h3>🎓 Diploma</h3>
+        <p>Universiti Teknologi MARA (UiTM)</p>
+        <p>Cawangan Kedah</p>
+        <p>Diploma in Informatics Library</p>
+    </div>
+
+</div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 My Personal Website ♡</p>
+</footer>
+
+<script>
+
+/* ===== 3D CAROUSEL ===== */
+
+const cards = document.querySelectorAll(".carousel-card");
+const counter = document.getElementById("photoCounter");
+
+let currentPhoto = 0;
+const totalPhotos = cards.length;
+
+function updateCarousel() {
+
+    cards.forEach((card, index) => {
+
+        let position = index - currentPhoto;
+
+        /* Wrap positions for continuous carousel */
+        if (position > 2) {
+            position -= totalPhotos;
+        }
+
+        if (position < -2) {
+            position += totalPhotos;
+        }
+
+        card.setAttribute("data-position", position);
+
+        /* Hide cards outside the visible positions */
+        if (Math.abs(position) > 2) {
+            card.setAttribute("data-position", "hidden");
+        }
+
+    });
+
+    counter.textContent = (currentPhoto + 1) + " / " + totalPhotos;
+}
+
+document.getElementById("nextPhoto").addEventListener("click", function() {
+    currentPhoto = (currentPhoto + 1) % totalPhotos;
+    updateCarousel();
+});
+
+document.getElementById("prevPhoto").addEventListener("click", function() {
+    currentPhoto = (currentPhoto - 1 + totalPhotos) % totalPhotos;
+    updateCarousel();
+});
+
+/* Clicking a side picture brings it to the front */
+cards.forEach((card, index) => {
+    card.addEventListener("click", function() {
+        currentPhoto = index;
+        updateCarousel();
+    });
+});
+
+/* Start */
+updateCarousel();
+
+</script>
+
+</body>
+</html>
